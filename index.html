@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IT Service Ticket Classification</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900 antialiased selection:bg-indigo-100">
+  <div class="mx-auto max-w-3xl px-4 py-12 sm:px-6">
+    <!-- Header -->
+    <header class="mb-8 text-center">
+      <h1 class="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+        IT Service Ticket Classification
+      </h1>
+      <p class="mt-2 text-sm text-slate-500">
+        Enter a ticket description below to predict its topic group.
+      </p>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex flex-col gap-6">
+      <!-- Ticket Document Text -->
+      <section class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <label for="ticketInput" class="mb-2 block text-sm font-semibold text-slate-800">
+          Ticket Document Text
+        </label>
+
+        <textarea
+          id="ticketInput"
+          rows="6"
+          placeholder="Paste or type an IT service ticket description here..."
+          class="w-full resize-y rounded-xl border border-slate-300 bg-white p-4 text-sm text-slate-900 placeholder-slate-400 transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+        ></textarea>
+
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <button
+              id="predictBtn"
+              type="button"
+              class="inline-flex items-center rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 active:scale-[0.99]"
+            >
+              Predict Category
+            </button>
+            <button
+              id="clearBtn"
+              type="button"
+              class="rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-100"
+            >
+              Clear
+            </button>
+          </div>
+          <span class="text-xs text-slate-400">
+            Press <kbd class="rounded border border-slate-300 bg-slate-100 px-1.5 py-0.5 text-slate-600">Ctrl</kbd> + <kbd class="rounded border border-slate-300 bg-slate-100 px-1.5 py-0.5 text-slate-600">Enter</kbd>
+          </span>
+        </div>
+      </section>
+
+      <!-- Predicted Topic Group -->
+      <section class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+          Predicted Topic Group
+        </h2>
+
+        <div id="emptyState" class="py-6 text-center">
+          <p class="text-sm text-slate-400">
+            Your predicted topic group will appear here.
+          </p>
+        </div>
+
+        <div id="resultState" class="hidden animate-fade-in pt-3">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <span id="predictedLabel" class="text-2xl font-bold text-slate-900"></span>
+            <span id="predictedConfidence" class="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-sm font-semibold text-emerald-700"></span>
+          </div>
+          <p id="categoryDesc" class="mt-2 text-sm text-slate-500"></p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="model_data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
